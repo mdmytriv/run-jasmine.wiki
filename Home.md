@@ -342,39 +342,39 @@ Invoke-SwisVerb $swis IPAM.AttrDefine DeleteCustomProperty @('Custom_1')
 
 
 Available properties for changing:
-Property name
-Type
-Default value
-Create required
-Comment
-SubnetId 	int 	 	 	[Non editable]
-ParentId 	int 	0	 	 
-Address	string 	 	required	must not be blank
-AddressMask	string 	 	 	[Non editable]
-CIDR	int 	 	required	
-For IpV4 Address CIDR must be greater than 21 and less than or equal to 32.
-must not be blank
-FriendlyName	string 	'Address'/'CIDR'	 	
-must not be blank
-Comments	string 	undefined	 	 
-VLAN	string 	undefined	 	 
-Location	string 	undefined	 	 
-ScanInterval	int 	240	 	 
-RetainUserData	bool 	false	 	 
-NeighborScanInterval	int	240	 	 
-NeighborScanAddress	string	undefined	 	 
-DisableNeighborScanning 	bool 	false	 	 
-DisableAutoScanning 	bool 	false	 	 
+
+| Property name            | Type   | Default value    | Create required | Comment           |
+|--------------------------|--------|------------------|-----------------|-------------------|
+| SubnetId                 | int    |                  |                 | [Non editable]    |
+| ParentId                 | int    | 0                |                 |                   |
+| Address                  | string |                  | required        | must not be blank |
+| AddressMask              | string |                  |                 | [Non editable]    |
+| CIDR                     | int    |                  | required        | For IpV4 Address CIDR must be greater than 21 and less than or equal to 32. must not be blank|                  |
+| FriendlyName             | string | 'Address'/'CIDR' |                 | must not be blank |
+| Comments                 | string | undefined        |                 |                   |
+| VLAN                     | string | undefined        |                 |                   |
+| Location                 | string | undefined        |                 |                   |
+| ScanInterval             | int    | 240              |                 |                   |
+| RetainUserData           | bool   | false            |                 |                   |
+| NeighborScanInterval     | int    | 240              |                 |                   |
+| NeighborScanAddress      | string | undefined        |                 |                   |
+| DisableNeighborScanning  | bool   | false            |                 |                   |
+| DisableAutoScanning      | bool   | false            |                 |                   |
+
+For IpV4 Address CIDR must be greater than 21 and less than or equal to 32. must not be blank|
 
 Sample
+
+```powershell
 Delete: Remove-SwisObject $swis -Uri 'swis://localhost/Orion/IPAM.Subnet/SubnetId=106,ParentId=101'
  
 Update: Set-SwisObject $swis -Uri 'swis://localhost/Orion/Orion/IPAM.Subnet/SubnetId=100,ParentId=2' -Properties @{VLAN='test';CIDR=22}
-  
+
 Create: New-SwisObject $swis -EntityType 'IPAM.Subnet' -Properties @{Address='10.199.252.1'; CIDR:24;}
+```
  
-CRUD operations for IPAM.IpNode
-JIRA case:   IPAM-118 - API, set or clear any of existing IP Address properties, IPv4 CLOSED
+# CRUD operations for IP address
+
 Available properties: 
 Property name
 Type
@@ -386,24 +386,24 @@ Type
 Default value
 Create required
 Comment
-IpNodeId 	int 	 	 	[Non editable]
-SubnetId 	int 	 	required	[Non editable]
-IPAddress 	string 	 	required	[Non editable]
-IPMapped	string 	undefined	 	must be undefined when Status is Available
-Alias	string 	undefined	 	must be undefined when Status is Available
-MAC	string 	undefined	 	
+IpNodeId  | int    |  | |  | |[Non editable]
+SubnetId  | int    |  | |required | |[Non editable]
+IPAddress  | string | |  | |required | |[Non editable]
+IPMapped | string | undefined        |  | |must be undefined when Status is Available
+Alias | string | undefined        |  | |must be undefined when Status is Available
+MAC | string | undefined        |  | |
 must be undefined when Status is Available
 must be defined when DHCP Reservation is going to be created
 MAC Address must follow this format: '00:00:00:00:00:00'
-DnsBackward	string 	undefined	 	must be undefined when Status is Available
-DhcpClientName	string 	undefined	 	
+DnsBackward | string | undefined        |  | |must be undefined when Status is Available
+DhcpClientName | string | undefined        |  | |
 must be undefined when Status is Available
 must be defined when DHCP Reservation is going to be created
-Comments	string 	undefined	 	must be undefined when Status is Available
-ResponseTime	int 	undefined	 	 
-Status 	string (IPNodeStatus)	"Available"	 	IPNodeStatus  values: "Used", "Available", "Reserved", "Transient", "Blocked"
-AllocPolicy 	string (IPAllocPolicy)	undefined	 	IPAllocPolicy values: "Static", "Dynamic"
-SkipScan	bool 	false	 	 
+Comments | string | undefined        |  | |must be undefined when Status is Available
+ResponseTime | int    |undefined | |  | | 
+Status  | string (IPNodeStatus) | |"Available" | |  | |IPNodeStatus  values: "Used", "Available", "Reserved", "Transient", "Blocked"
+AllocPolicy  | string (IPAllocPolicy) | undefined        |  | |IPAllocPolicy values: "Static", "Dynamic"
+SkipScan | |bool  | |false | |  | | 
  
 Sample
 Delete: Remove-SwisObject $swis -Uri 'swis://localhost/Orion/IPAM.IPNode/IpNodeId=2'
