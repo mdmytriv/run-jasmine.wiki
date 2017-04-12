@@ -1,7 +1,7 @@
 # Get first available IP Address for specific subnet
 Method returns first available IP node for the existing subnet. Error will be returned if non-existing subnet will be specified. It doesn't change status of the returned node. 
 
-
+```csharp
 	/// <summary>
 	/// Get first available IP Address for specific subnet
 	/// </summary>
