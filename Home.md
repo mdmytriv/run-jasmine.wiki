@@ -361,8 +361,6 @@ Available properties for changing:
 | DisableNeighborScanning  | bool   | false            |                 |                   |
 | DisableAutoScanning      | bool   | false            |                 |                   |
 
-For IpV4 Address CIDR must be greater than 21 and less than or equal to 32. must not be blank|
-
 Sample
 
 ```powershell
@@ -375,39 +373,30 @@ Create: New-SwisObject $swis -EntityType 'IPAM.Subnet' -Properties @{Address='10
  
 # CRUD operations for IP address
 
-Available properties: 
-Property name
-Type
-Default value
-Create required
-Comment
-Property name
-Type
-Default value
-Create required
-Comment
-IpNodeId  | int    |  | |  | |[Non editable]
-SubnetId  | int    |  | |required | |[Non editable]
-IPAddress  | string | |  | |required | |[Non editable]
-IPMapped | string | undefined        |  | |must be undefined when Status is Available
-Alias | string | undefined        |  | |must be undefined when Status is Available
-MAC | string | undefined        |  | |
-must be undefined when Status is Available
-must be defined when DHCP Reservation is going to be created
-MAC Address must follow this format: '00:00:00:00:00:00'
-DnsBackward | string | undefined        |  | |must be undefined when Status is Available
-DhcpClientName | string | undefined        |  | |
-must be undefined when Status is Available
-must be defined when DHCP Reservation is going to be created
-Comments | string | undefined        |  | |must be undefined when Status is Available
-ResponseTime | int    |undefined | |  | | 
-Status  | string (IPNodeStatus) | |"Available" | |  | |IPNodeStatus  values: "Used", "Available", "Reserved", "Transient", "Blocked"
-AllocPolicy  | string (IPAllocPolicy) | undefined        |  | |IPAllocPolicy values: "Static", "Dynamic"
-SkipScan | |bool  | |false | |  | | 
+Available properties:
+
+| Property name  | Type                   | Default value | Create required | Comment |
+|----------------|------------------------|---------------|-----------------|---------|
+| IpNodeId       | int                    |               |                 | [Non editable] |
+| SubnetId       | int                    |               | required        | [Non editable] |
+| IPAddress      | string                 |               | required        | [Non editable] |
+| IPMapped       | string                 | undefined     |                 | must be undefined when Status is Available |
+| Alias          | string                 | undefined     |                 | must be undefined when Status is Available |
+| MAC            | string                 | undefined     |                 | must be undefined when Status is Available   <br> must be defined when DHCP Reservation is going to be created MAC Address <br> must follow this format: '00:00:00:00:00:00' |
+| DnsBackward    | string                 | undefined     |                 | must be undefined when Status is Available |
+| DhcpClientName | string                 | undefined     |                 | must be undefined when Status is Available   <br> must be defined when DHCP Reservation is going to be created |
+| Comments       | string                 | undefined     |                 | must be undefined when Status is Available |
+| ResponseTime   | int                    | undefined     |                 | | 
+| Status         | string (IPNodeStatus)  | "Available"   |                 | IPNodeStatus values: "Used", "Available", "Reserved", "Transient", "Blocked" |
+| AllocPolicy    | string (IPAllocPolicy) | undefined     |                 | IPAllocPolicy values: "Static", "Dynamic" |
+| SkipScan       | bool                   | false         |                 |  | 
  
 Sample
+
+```powershell
 Delete: Remove-SwisObject $swis -Uri 'swis://localhost/Orion/IPAM.IPNode/IpNodeId=2'
  
 Update: Set-SwisObject $swis -Uri 'swis://localhost/Orion/IPAM.IPNode/IpNodeId=2' -Properties @{ Alias = 'test1' }
   
 Create: New-SwisObject $swis -EntityType 'IPAM.IPNode' -Properties @{ SubnetId=22; IPAddress='10.20.30.40' }
+```
